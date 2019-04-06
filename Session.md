@@ -16,8 +16,7 @@ var SessionManager *sessions.SessionManager
 func main()  {
 	var err error
 
-	//获得一个调度器的实例化对象
-	var dispatcher = tsing.New()
+	var app = tsing.New()
 
 	//设置参数并获得session管理器实例
 	SessionManager, err = sessions.NewSessions(&sessions.Config{
@@ -39,7 +38,7 @@ func main()  {
 	}
 
 	//在入口路由里传入session处理器
-	router := dispatcher.Router.GROUP("", func(ctx tsing.Context) error {
+	router := app.Router.GROUP("", func(ctx tsing.Context) error {
 		//更新session空闲时间
 		err := SessionManager.UpdateIdleTime(ctx.Request, ctx.ResponseWriter)
 		if err != nil {
@@ -73,7 +72,7 @@ func main()  {
 
 	svr := &http.Server{
 		Addr:         ":8080",
-		Handler:      dispatcher,
+		Handler:      app,
 	}
 	if err := svr.ListenAndServe(); err != nil {
 		log.Fatal(err.Error())
