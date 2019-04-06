@@ -60,8 +60,7 @@ func CORSHandler(config *CORSconfig) tsing.Handler {
 
 ## 使用CORS处理器
 ```Go
-//获得一个调度器的实例化对象
-var dispatcher = tsing.New()
+var app = tsing.New()
 
 //定义CORS的配置
 var corsConfig CORSconfig
@@ -72,7 +71,7 @@ corsConfig.AllowCredentials=true
 corsConfig.ExposeHeaders=[]string{"*"}
 
 //注册入口路由组，并传入CORS处理器
-router := dispatcher.Router.GROUP("", CORSHandler(&corsConfig))
+router := app.Router.GROUP("", CORSHandler(&corsConfig))
 
 //在路由组里注册路由，会自动执行CORS处理器
 router.GET("/", func(ctx tsing.Context) error {
