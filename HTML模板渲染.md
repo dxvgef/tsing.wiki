@@ -1,4 +1,3 @@
-# 整合`CloudyKit/jet`实现HTML模板渲染
 `CloudyKit/jet`是一个语法与Go标准包模板引擎的语法相似，并且性能更高的模板引擎，以下是`jet`包与`tsing`整合的示例：
 
 ```Go
