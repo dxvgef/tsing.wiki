@@ -1,4 +1,4 @@
-使用`dxvgef/session`包实现Session功能：
+将`dxvgef/session`包整合进`Tsing`，实现Session功能：
 ```Go
 package main
 
