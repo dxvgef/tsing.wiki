@@ -31,11 +31,10 @@ func main()  {
 	}
 	log.Println("测试Token:"+tokenStr)
 
-	//获得一个调度器的实例化对象
-	var dispatcher = tsing.New()
+	var app = tsing.New()
 
 	//在入口路由里传入token验证处理器
-	router := dispatcher.Router.GROUP("/secret", func(ctx tsing.Context) error {
+	router := app.Router.GROUP("/secret", func(ctx tsing.Context) error {
 		//解析token字符串，得到token对象
 		tk, err := token.Parse(tokenStr, &TokenClaims{}, key)
 		if err != nil {
@@ -64,7 +63,7 @@ func main()  {
 
 	svr := &http.Server{
 		Addr:         ":8080",
-		Handler:      dispatcher,
+		Handler:      app,
 	}
 	if err := svr.ListenAndServe(); err != nil {
 		log.Fatal(err.Error())
