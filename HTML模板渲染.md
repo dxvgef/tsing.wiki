@@ -40,8 +40,7 @@ func renderHTML(ctx tsing.Context, code int, tmpl string, data jet.VarMap) error
 }
 
 func main()  {
-	//获得一个调度器的实例化对象
-	var dispatcher = tsing.New()
+	var app = tsing.New()
 
 	//获得jet引擎的实例并指定模板文件所在的路径
 	Render = jet.NewHTMLSet("模板文件所在的路径")
@@ -49,7 +48,7 @@ func main()  {
 	Render.SetDevelopmentMode(true)
 
 	//注册路由
-	dispatcher.Router.GET("/", func(ctx tsing.Context) error {
+	app.Router.GET("/", func(ctx tsing.Context) error {
 		//模板变量赋值
 		data := make(jet.VarMap)
 		data.Set("模板变量名", "模板变量值")
@@ -60,7 +59,7 @@ func main()  {
 
 	svr := &http.Server{
 		Addr:         ":8080",
-		Handler:      dispatcher,
+		Handler:      app,
 	}
 	if err := svr.ListenAndServe(); err != nil {
 		log.Fatal(err.Error())
