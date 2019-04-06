@@ -14,12 +14,12 @@ import (
 var Logger *zap.Logger
 
 func main()  {
-	var dispatcher = tsing.New()
+	var app = tsing.New()
 
 	Logger, _ = zap.NewDevelopment()
 
 	//注册事件处理器
-	dispatcher.Event.Handler = func(event tsing.Event) {
+	app.Event.Handler = func(event tsing.Event) {
 		event.ResponseWriter.WriteHeader(event.Status)
 		event.ResponseWriter.Write([]byte(event.Message))
 		Logger.Error(
@@ -31,7 +31,7 @@ func main()  {
 		)
 	}
 
-	if err := http.ListenAndServe(":8080", dispatcher); err != nil {
+	if err := http.ListenAndServe(":8080", app); err != nil {
 		log.Fatal(err.Error())
 	}
 }
