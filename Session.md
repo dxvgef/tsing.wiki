@@ -11,7 +11,7 @@ import (
 )
 
 //session管理器实例
-var SessionManager *sessions.SessionManager
+var SessionManager sessions.SessionManager
 
 func main()  {
 	var err error
@@ -19,7 +19,7 @@ func main()  {
 	var app = tsing.New()
 
 	//设置参数并获得session管理器实例
-	SessionManager, err = sessions.NewSessions(&sessions.Config{
+	SessionManager, err = sessions.NewSessions(sessions.Config{
 		CookieName:     "sessionid",
 		HttpOnly:       true,
 		Path:           "/",
