@@ -15,7 +15,7 @@ import (
 var Render *jet.Set
 
 //渲染html模板的函数，在需要渲染模板的时候传入参数执行即可
-func renderHTML(ctx tsing.Context, code int, tmpl string, data jet.VarMap) error {
+func renderHTML(ctx *tsing.Context, code int, tmpl string, data jet.VarMap) error {
 	//加载模板文件
 	t, err := Render.GetTemplate(tmpl)
 	if err != nil {
@@ -48,7 +48,7 @@ func main()  {
 	Render.SetDevelopmentMode(true)
 
 	//注册路由
-	app.Router.GET("/", func(ctx tsing.Context) error {
+	app.Router.GET("/", func(ctx *tsing.Context) error {
 		//模板变量赋值
 		data := make(jet.VarMap)
 		data.Set("模板变量名", "模板变量值")
