@@ -13,7 +13,7 @@ type CORSconfig struct {
 
 //CORS处理器
 func CORSHandler(config *CORSconfig) tsing.Handler {
-	return func(ctx tsing.Context) error {
+	return func(ctx *tsing.Context) error {
 		if config.AllowOrigins != nil {
 			if config.AllowMethods[0] == "*" {
 				ctx.ResponseWriter.Header().Set("Access-Control-Allow-Origin", "*")
@@ -74,7 +74,7 @@ corsConfig.ExposeHeaders=[]string{"*"}
 router := app.Router.GROUP("", CORSHandler(&corsConfig))
 
 //在路由组里注册路由，会自动执行CORS处理器
-router.GET("/", func(ctx tsing.Context) error {
+router.GET("/", func(ctx *tsing.Context) error {
 	return nil
 })
 ```
