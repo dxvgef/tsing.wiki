@@ -38,7 +38,7 @@ func main()  {
 	}
 
 	//在入口路由里传入session处理器
-	router := app.Router.GROUP("", func(ctx tsing.Context) error {
+	router := app.Router.GROUP("", func(ctx *tsing.Context) error {
 		//更新session空闲时间
 		err := SessionManager.UpdateIdleTime(ctx.Request, ctx.ResponseWriter)
 		if err != nil {
@@ -48,7 +48,7 @@ func main()  {
 		return ctx.Next(true)
 	})
 	//在路由组中定义GET路由测试session读写
-	router.GET("/", func(ctx tsing.Context) error {
+	router.GET("/", func(ctx *tsing.Context) error {
 		//使用session
 		session, err := SessionManager.UseSession(ctx.Request, ctx.ResponseWriter)
 		if err != nil {
