@@ -34,7 +34,7 @@ func main()  {
 	var app = tsing.New()
 
 	//在入口路由里传入token验证处理器
-	router := app.Router.GROUP("/secret", func(ctx tsing.Context) error {
+	router := app.Router.GROUP("/secret", func(ctx *tsing.Context) error {
 		//解析token字符串，得到token对象
 		tk, err := token.Parse(tokenStr, &TokenClaims{}, key)
 		if err != nil {
@@ -56,7 +56,7 @@ func main()  {
 	})
 
 	//在路由组中定义GET路由测试token验证
-	router.GET("/", func(ctx tsing.Context) error {
+	router.GET("/", func(ctx *tsing.Context) error {
 		log.Println("Token通过验证，执行了路由处理器")
 		return nil
 	})
