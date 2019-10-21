@@ -53,7 +53,8 @@ func CORSHandler(config *CORSconfig) tsing.Handler {
 			ctx.ResponseWriter.Header().Set("Access-Control-Allow-Credentials", "true")
 		}
 		//继续执行路由函数
-		return ctx.Next(true)
+		ctx.Next()
+		return nil
 	}
 }
 ```
