@@ -9,16 +9,16 @@
 - `ResponseWriter`：`http.ResposerWriter`，用于响应数据给客户端
 
 客户端相关方法：
-- `PathParms`： 获得所有路径参数，其中有`Get`和`Value`方法是获取单个参数
-- `QueryValues()`：获得所有`GET`参数
-- `Query()`：获得单个`GET`参数，并返回参数是否存在的结果
-- `QueryValue()`：获得单个`GET`参数值的字符串类型
-- `PostValues()`：获得所有`POST/PUT/PATCH`参数
-- `Post()`：获得单个`POST/PUT/PATCH`参数值，并返回参数是否存在的结果
-- `PostValue()`：获得单个`POST/PUT/PATCH`参数值的字符串类型
-- `FormValues()`：获得所有HTTP方法的参数
-- `Form()`：获得单个所有HTTP方法的参数值，并返回参数是否存在的结果
-- `FormValue()`：获得单个所有HTTP方法的参数值的字符串类型
+- `PathParams`： 获得所有路径参数，其中有`Get`和`Value`方法是获取单个参数
+- `QueryParams()`：获得所有`GET`参数
+- `Query()`：获得单个`GET`参数值
+- `QueryParam()`：获得单个`GET`参数值，并检查参数是否存在
+- `PostParams()`：获得所有`POST/PUT/PATCH`参数
+- `Post()`：获得单个`POST/PUT/PATCH`参数值
+- `PostParam()`：获得单个`POST/PUT/PATCH`参数值，并检查参数是否存在
+- `FormParams()`：从URL Path和Body获得所有参数
+- `Form()`：从URL Path和Body获得单个参数值
+- `FormParam()`：获得单个所有HTTP方法的参数值，并检查参数是否存在
 - `RemoteIP()`：获得客户端IP地址
 - `Redirect()`：发送HTTP重定向的响应
 
