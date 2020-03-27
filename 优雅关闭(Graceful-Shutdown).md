@@ -16,12 +16,11 @@ go func() {
     }
 }()
 
-// 创建一个chan来监听退出信号
 quit := make(chan os.Signal)
 signal.Notify(quit, os.Interrupt)
 <-quit
 
-// 创建一个有生命周期的context
+// context的生命周期就是关闭等待的时间
 ctx, cancel := context.WithTimeout(context.Background(), 10*time.Second)
 defer cancel()
 
