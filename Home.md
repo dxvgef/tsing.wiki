@@ -22,3 +22,12 @@ Go语言的高性能Web框架，具有以下特点：
 * [JWT(JSON Web Token)](https://github.com/dxvgef/tsing/wiki/JSON-Web-Token)
 * [事件Logger](https://github.com/dxvgef/tsing/wiki/%E4%BA%8B%E4%BB%B6Logger)
 * [优雅关闭(Graceful Shutdown)](https://github.com/dxvgef/tsing/wiki/%E4%BC%98%E9%9B%85%E5%85%B3%E9%97%AD(Graceful-Shutdown))
+
+更多示例代码请参考[/example_test.go](https://github.com/dxvgef/tsing/blob/master/example_test.go)文件
+
+#### 完整的项目示例
+[dxvgef/tsing-demo](https://github.com/dxvgef/tsing-demo) 是一个基于`Tsing`整合常见功能的完整示例，可以做为项目初始化使用
+
+#### 基准测试
+`tsing`与`httprouter`、`echo`、`gin`等框架的基准测试对比
+<br>[dxvgef/tsing-benchmark](https://github.com/dxvgef/tsing-benchmark)
