@@ -1,8 +1,15 @@
 # Tsing
-使用Go语言开发，基于高性能的[julienschmidt/httprouter](https://github.com/julienschmidt/httprouter)路由包实现的HTTP调度器，与`net/http`标准包配合使用。
+Go语言的高性能Web框架，具有以下特点：
+- 高性能，零内存分配
+- 微核心，方便二次开发
+- 轻量，无第三方包依赖，兼容net/http标准包
+- 抽象的事件机制，自由灵活的处理异常
 
-没有对`httprouter`包做任何修改，仅轻量封装实现了更多功能，同时保留`net/http`标准包的API访问，高度可定制性，非常适合自行整合第三方包进行二次开发扩展功能。
 
+#### 安装：
+> go get -u github.com/dxvgef/tsing
+
+#### 手册：
 * [基本示例](https://github.com/dxvgef/tsing/wiki/%E5%9F%BA%E6%9C%AC%E7%A4%BA%E4%BE%8B)
 * [路由和路由组 `tsing.Router`](https://github.com/dxvgef/tsing/wiki/%E8%B7%AF%E7%94%B1%E5%92%8C%E8%B7%AF%E7%94%B1%E7%BB%84)
 * [路由处理器 `tsing.Handler`](https://github.com/dxvgef/tsing/wiki/%E8%B7%AF%E7%94%B1%E5%A4%84%E7%90%86%E5%99%A8)
