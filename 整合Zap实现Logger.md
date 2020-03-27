@@ -14,15 +14,15 @@ import (
 
 func main()  {
     //zap记录器的实例
-    var Logger *zap.Logger
-    Logger, _ = zap.NewDevelopment()
+    var logger *zap.Logger
+    logger, _ = zap.NewDevelopment()
 
     var app = tsing.New()
     //注册事件处理器
     app.Event.Handler = func(event *tsing.Event) {
         event.ResponseWriter.WriteHeader(event.Status)
         event.ResponseWriter.Write([]byte(event.Message))
-        Logger.Error(
+        logger.Error(
             event.Message.Error(),
             zap.Int("status", event.Status),
             zap.String("method", event.Request.Method),
