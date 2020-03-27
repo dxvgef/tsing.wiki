@@ -1,4 +1,4 @@
-## CORS处理函数
+## CORS处理器代码
 ```Go
 // CORS配置
 type CORSconfig struct {
@@ -58,16 +58,15 @@ func CORSHandler(config *CORSconfig) tsing.Handler {
 
 ## 使用CORS处理器
 ```Go
-var app = tsing.New(&tsing.Config{})
-
-// 定义CORS的配置
 var corsConfig CORSconfig
+// 设置CORS参数
 corsConfig.AllowOrigins=[]string{"*"}
 corsConfig.AllowMethods=[]string{"*"}
 corsConfig.AllowHeaders=[]string{"*"}
 corsConfig.AllowCredentials=true
 corsConfig.ExposeHeaders=[]string{"*"}
 
-// 注册全局的处理器
+// 注册成全局处理器
+var app = tsing.New(&tsing.Config{})
 app.Append(CORSHandler(&corsConfig))
 ```
