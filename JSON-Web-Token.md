@@ -4,69 +4,67 @@
 package main
 
 import (
-	"github.com/dxvgef/tsing"
-	"net/http"
-	"log"
-	"github.com/dxvgef/token"
+    "github.com/dxvgef/tsing"
+    "net/http"
+    "log"
+    "github.com/dxvgef/token"
 )
 
-//定义token的结构体
+// 定义token的结构体
 type TokenClaims struct {
-	UserID int64
-	token.ClaimsAttr
+    UserID int64
+    token.ClaimsAttr
 }
 
-//签名密钥
+// 签名密钥
 const key string = "secret"
 
 func main()  {
-	//定义claims
-	var claims TokenClaims
-	claims.UserID = 123
-	//生成一个测试用的token
-	tokenStr, err := token.NewString(claims, key)
-	if err != nil {
-		log.Println(err.Error())
-		return
-	}
-	log.Println("测试Token:"+tokenStr)
+    // 定义claims
+    var claims TokenClaims
+    claims.UserID = 123
+    
+    // 生成一个测试用的token
+    tokenStr, err := token.NewString(claims, key)
+    if err != nil {
+        log.Println(err.Error())
+        return
+    }
+    log.Println("测试Token:"+tokenStr)
 
-	var app = tsing.New()
+    var app = tsing.New()
 
-	//在入口路由里传入token验证处理器
-	router := app.Router.GROUP("/secret", func(ctx *tsing.Context) error {
-		//解析token字符串，得到token对象
-		tk, err := token.Parse(tokenStr, &TokenClaims{}, key)
-		if err != nil {
-			return ctx.Event(err)
-		}
+    // 在/admin路由组里定义token验证处理器
+    adminRouter := app.GROUP("/admin", func(ctx *tsing.Context) error {
+        // 解析token字符串，得到token对象
+        tk, err := token.Parse(tokenStr, &TokenClaims{}, key)
+        if err != nil {
+            return ctx.Source(err)
+        }
 
-		//将claims断言成*token.TokenClaims类型
-		claims := tk.Claims.(*TokenClaims)
+        // 将claims断言成*token.TokenClaims类型
+        claims := tk.Claims.(*TokenClaims)
 
-		//检查token是否有效
-		if claims.Valid() == false {
-			ctx.ResponseWriter.WriteHeader(401)
-			ctx.ResponseWriter.Write([]byte("token无效"))
-			return nil
-		}
+        // 检查token是否有效
+        if !claims.Valid() {
+            ctx.ResponseWriter.WriteHeader(401)
+            ctx.ResponseWriter.Write([]byte("token无效"))
 
-		//如果有效，执行下一个处理器
-		return ctx.Next(true)
-	})
+            // 中断处理器链式执行
+            ctx.Abort()
+            return nil
+        }
 
-	//在路由组中定义GET路由测试token验证
-	router.GET("/", func(ctx *tsing.Context) error {
-		log.Println("Token通过验证，执行了路由处理器")
-		return nil
-	})
+        return nil
+    })
 
-	svr := &http.Server{
-		Addr:         ":8080",
-		Handler:      app,
-	}
-	if err := svr.ListenAndServe(); err != nil {
-		log.Fatal(err.Error())
-	}
-}
+    //在路由组中定义GET路由测试token验证
+    adminRouter.GET("/", func(ctx *tsing.Context) error {
+        log.Println("Token通过验证，执行了路由处理器")
+        return nil
+    })
+
+    if err := http.ListenAndServe(":8080", app); err != nil {
+        log.Fatal(err.Error())
+    }}
 ```
