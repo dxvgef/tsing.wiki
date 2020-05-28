@@ -19,6 +19,7 @@
 - `FormParams()`：从URL Path和Body获得所有参数
 - `Form()`：从URL Path和Body获得单个参数值
 - `FormParam()`：获得单个所有HTTP方法的参数值，并检查参数是否存在
+- `UnmarshalJSON()`：将Body中的JSON数据解析到指定的对象
 - `RemoteIP()`：获得客户端IP地址
 - `Redirect()`：发送HTTP重定向的响应
 
