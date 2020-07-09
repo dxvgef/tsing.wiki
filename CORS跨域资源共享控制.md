@@ -2,55 +2,21 @@
 ```Go
 // CORS配置
 type CORSconfig struct {
-    AllowOrigins     []string
-    ExposeHeaders    []string
+    AllowOrigins     string
+    ExposeHeaders    string
+    AllowMethods     string
+    AllowHeaders     string
     AllowCredentials bool
-    AllowMethods     []string
-    AllowHeaders     []string
 }
 
 // CORS处理器
-func CORSHandler(config *CORSconfig) tsing.Handler {
+func CORSHandler(config CORSconfig) tsing.Handler {
     return func(ctx *tsing.Context) error {
-        if config.AllowOrigins != nil {
-            if config.AllowMethods[0] == "*" {
-                ctx.ResponseWriter.Header().Set("Access-Control-Allow-Origin", "*")
-            } else {
-                ctx.ResponseWriter.Header().Set("Access-Control-Allow-Origin", strings.Join(config.AllowOrigins, ","))
-            }
-        }
-        if config.AllowMethods != nil {
-            if config.AllowMethods[0] == "*" {
-                ctx.ResponseWriter.Header().Set("Access-Control-Allow-Methods", "*")
-            } else {
-                ctx.ResponseWriter.Header().Set("Access-Control-Allow-Methods", strings.Join(config.AllowMethods, ","))
-            }
-        }
-        if config.AllowHeaders != nil {
-            if config.AllowHeaders[0] == "*" {
-                ctx.ResponseWriter.Header().Set("Access-Control-Allow-Headers", "*")
-            } else {
-                ctx.ResponseWriter.Header().Set("Access-Control-Allow-Headers", strings.Join(config.AllowHeaders, ","))
-            }
-        }
-        if config.ExposeHeaders != nil {
-            if config.ExposeHeaders[0] == "*" {
-                ctx.ResponseWriter.Header().Set("Access-Control-Expose-Headers", "*")
-            } else {
-                ctx.ResponseWriter.Header().Set("Access-Control-Expose-Headers", strings.Join(config.ExposeHeaders, ","))
-            }
-        }
-        if config.ExposeHeaders != nil {
-            if config.ExposeHeaders[0] == "*" {
-                ctx.ResponseWriter.Header().Set("Access-Control-Expose-Headers", "*")
-            } else {
-                ctx.ResponseWriter.Header().Set("Access-Control-Expose-Headers", strings.Join(config.ExposeHeaders, ","))
-            }
-        }
-        if config.AllowCredentials == true {
-            ctx.ResponseWriter.Header().Set("Access-Control-Allow-Credentials", "true")
-        }
-
+        ctx.ResponseWriter.Header().Set("Access-Control-Allow-Origin", config.AllowOrigins)
+        ctx.ResponseWriter.Header().Set("Access-Control-Allow-Methods", config.AllowMethods)
+        ctx.ResponseWriter.Header().Set("Access-Control-Allow-Headers", config.AllowHeaders)
+        ctx.ResponseWriter.Header().Set("Access-Control-Expose-Headers", config.ExposeHeaders)
+        ctx.ResponseWriter.Header().Set("Access-Control-Allow-Credentials", config.AllowCredentials)
         return nil
     }
 }
@@ -58,15 +24,15 @@ func CORSHandler(config *CORSconfig) tsing.Handler {
 
 ## 使用CORS处理器
 ```Go
-var corsConfig CORSconfig
 // 设置CORS参数
-corsConfig.AllowOrigins=[]string{"*"}
-corsConfig.AllowMethods=[]string{"*"}
-corsConfig.AllowHeaders=[]string{"*"}
+var corsConfig CORSconfig
+corsConfig.AllowOrigins="*"
+corsConfig.AllowMethods="GET,POST,PUT,DELETE,OPTIONS,PATCH"
+corsConfig.AllowHeaders="Access-Control-Allow-Headers,token,Origin,X-Requested-With,Content-Type,Accept,X-Token"
 corsConfig.AllowCredentials=true
-corsConfig.ExposeHeaders=[]string{"*"}
+corsConfig.ExposeHeaders="*"
 
 // 注册成全局处理器
-var app = tsing.New(&tsing.Config{})
-app.Append(CORSHandler(&corsConfig))
+var app = tsing.New(tsing.Config{})
+app.Append(CORSHandler(corsConfig))
 ```
