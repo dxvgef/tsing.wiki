@@ -17,8 +17,11 @@ func CORSHandler(config CORSconfig) tsing.Handler {
         ctx.ResponseWriter.Header().Set("Access-Control-Allow-Headers", config.AllowHeaders)
         ctx.ResponseWriter.Header().Set("Access-Control-Expose-Headers", config.ExposeHeaders)
         ctx.ResponseWriter.Header().Set("Access-Control-Allow-Credentials", config.AllowCredentials)
-        return nil
-    }
+        if ctx.Request.Method == "OPTIONS" {
+            ctx.ResponseWriter.WriteHeader(http.StatusNoContent)
+            ctx.Abort()
+            return nil
+        }
 }
 ```
 
