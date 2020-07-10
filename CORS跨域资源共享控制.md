@@ -3,5 +3,6 @@
 ```Go
 tsing.New(tsing.Config{
     CORS: true, // 启用自动处理CORS功能
+
 })
 ```
