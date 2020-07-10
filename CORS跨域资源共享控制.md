@@ -31,7 +31,7 @@ func CORSHandler(config CORSconfig) tsing.Handler {
 var corsConfig CORSconfig
 corsConfig.AllowOrigins="*"
 corsConfig.AllowMethods="GET,POST,PUT,DELETE,OPTIONS,PATCH"
-corsConfig.AllowHeaders="Access-Control-Allow-Headers,token,Origin,X-Requested-With,Content-Type,Accept,X-Token"
+corsConfig.AllowHeaders="*"
 corsConfig.AllowCredentials=true
 corsConfig.ExposeHeaders="*"
 
