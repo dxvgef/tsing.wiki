@@ -7,6 +7,6 @@ tsing.New(tsing.Config{
     ExposeHeaders: "" // 默认值: "GET,POST,PUT,DELETE,OPTIONS,PATCH"
     AllowMethods: "*" // 默认值: "*"
     AllowHeaders: "*" // 默认值: "*"
-    AllowCredentials: true // 默认值:true
+    AllowCredentials: true // 允许客户端请求携带Cookie数据，默认值:false
 })
 ```
