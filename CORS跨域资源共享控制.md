@@ -3,10 +3,10 @@
 ```Go
 tsing.New(tsing.Config{
     CORS: true, // 启用自动处理CORS功能，默认为false
-    AllowOrigins: "*" // 默认值: "*"
-    ExposeHeaders: "*" // 默认值: "*"
+    AllowOrigins: "" // 默认允许所有HTTP客户端来源
+    ExposeHeaders: "" // 默认值: "GET,POST,PUT,DELETE,OPTIONS,PATCH"
     AllowMethods: "*" // 默认值: "*"
     AllowHeaders: "*" // 默认值: "*"
-    AllowCredentials: true // 默认值:false
+    AllowCredentials: true // 默认值:true
 })
 ```
