@@ -1,4 +1,4 @@
-使用`dxvgef/session`包，实现Session功能：
+本示例整合[dxvgef/sessions](https://github.com/dxvgef/sessions)包，实现Session功能：
 
 ```Go
 package main
