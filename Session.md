@@ -37,17 +37,7 @@ func main()  {
     }
 
     var app = tsing.New(&tsing.Config{})
-    // 在/admin路由组里传入session处理器
-    adminRouter := app.GROUP("/admin", func(ctx *tsing.Context) error {
-        //更新session空闲时间
-        err := SessionManager.UpdateIdleTime(ctx.Request, ctx.ResponseWriter)
-        if err != nil {
-            return ctx.Source(err)
-        }
-        return nil
-    })
-    // 在路由组中定义GET路由测试session读写
-    adminRouter.GET("/", func(ctx *tsing.Context) error {
+    app.GET("/", func(ctx *tsing.Context) error {
         //使用session
         session, err := SessionManager.UseSession(ctx.Request, ctx.ResponseWriter)
         if err != nil {
